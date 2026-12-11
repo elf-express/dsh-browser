@@ -13,7 +13,12 @@ describe('resolvePlaygroundMcpPort', () => {
     expect(resolvePlaygroundMcpPort({ PLAYGROUND_MCP_PORT: '50123' })).toBe(50123)
   })
 
-  it.each(['', 'abc', '0', '-1', '65536', '47822.5', '4782x'])(
+  it('accepts the lowest and highest ports installBrowserPlugin allows', () => {
+    expect(resolvePlaygroundMcpPort({ PLAYGROUND_MCP_PORT: '1024' })).toBe(1024)
+    expect(resolvePlaygroundMcpPort({ PLAYGROUND_MCP_PORT: '65535' })).toBe(65535)
+  })
+
+  it.each(['', 'abc', '0', '80', '1023', '-1', '65536', '47822.5', '4782x'])(
     'falls back to the default for the invalid value %j',
     (value) => {
       expect(resolvePlaygroundMcpPort({ PLAYGROUND_MCP_PORT: value })).toBe(PLAYGROUND_MCP_PORT)

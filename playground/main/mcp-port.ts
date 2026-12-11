@@ -7,5 +7,6 @@ export function resolvePlaygroundMcpPort(env: Record<string, string | undefined>
     return PLAYGROUND_MCP_PORT
   }
   const port = Number(raw)
-  return port >= 1 && port <= 65535 ? port : PLAYGROUND_MCP_PORT
+  // installBrowserPlugin throws for ports outside 1024-65535, which would leave the playground without a window.
+  return port >= 1024 && port <= 65535 ? port : PLAYGROUND_MCP_PORT
 }
