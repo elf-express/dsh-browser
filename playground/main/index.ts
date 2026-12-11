@@ -22,7 +22,6 @@ function createWindow(): void {
       webviewTag: true
     }
   })
-  mainWindow.removeMenu()
   mainWindow.on('closed', () => {
     mainWindow = null
   })
