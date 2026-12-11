@@ -5,11 +5,11 @@
 
 ## 本 repo 資訊
 
-| 項目                | 值                                                                    |
-| ------------------- | --------------------------------------------------------------------- |
-| 類型                | 第 3 種：自有專案（沒有上游）                                         |
-| 本 repo（`origin`） | `elf-express/orca-browser`                                            |
-| 部署位置            | `無部署；下游以 git tag 安裝：github:elf-express/orca-browser#vX.Y.Z` |
+| 項目                | 值                                                                   |
+| ------------------- | -------------------------------------------------------------------- |
+| 類型                | 第 3 種：自有專案（沒有上游）                                        |
+| 本 repo（`origin`） | `elf-express/dsh-browser`                                            |
+| 部署位置            | `無部署；下游以 git tag 安裝：github:elf-express/dsh-browser#vX.Y.Z` |
 
 行尾：LF，由 `.gitattributes` 規定（範本：elf-team-rule `assets/gitattributes`）
 
@@ -66,9 +66,9 @@ git push origin main
 git fetch origin
 git switch -c hotfix/e-<編號>-<短名> origin/release
 # 修改、測試、提交後 git push -u origin hotfix/e-<編號>-<短名>
-gh pr create --repo elf-express/orca-browser --draft --base release --head hotfix/e-<編號>-<短名> --title "hotfix(E-<編號>): <說明>（僅觸發 CI，不要合併）" --body "E-<編號>"   # CI 沒有 hotfix/** 推送觸發時才需要；repo 沒有任何 workflow 時省略
+gh pr create --repo elf-express/dsh-browser --draft --base release --head hotfix/e-<編號>-<短名> --title "hotfix(E-<編號>): <說明>（僅觸發 CI，不要合併）" --body "E-<編號>"   # CI 沒有 hotfix/** 推送觸發時才需要；repo 沒有任何 workflow 時省略
 git log --oneline origin/release..origin/hotfix/e-<編號>-<短名>   # 先列出會帶進去的提交，給使用者確認
-gh api "repos/elf-express/orca-browser/commits/$(git rev-parse origin/hotfix/e-<編號>-<短名>)/check-runs?filter=latest&per_page=100" --jq '.check_runs[]|"\(.status) \(.conclusion) \(.name)"'   # 全部通過才發佈（判斷方式見 elf-team-rule references/04 第 0 節）
+gh api "repos/elf-express/dsh-browser/commits/$(git rev-parse origin/hotfix/e-<編號>-<短名>)/check-runs?filter=latest&per_page=100" --jq '.check_runs[]|"\(.status) \(.conclusion) \(.name)"'   # 全部通過才發佈（判斷方式見 elf-team-rule references/04 第 0 節）
 git fetch origin && git switch release && git merge --ff-only origin/release && git merge --ff-only origin/hotfix/e-<編號>-<短名> && git push origin release   # 任何一步失敗 → 停下來回報
 git fetch origin && git switch dev && git merge --ff-only origin/dev   # 立刻合回 dev；失敗 → 停下來回報
 git log --oneline origin/dev..dev   # 必須是空的；有輸出 → 本機 dev 有沒推的提交，停下來回報
@@ -96,4 +96,4 @@ git switch main && git merge --ff-only origin/main && git merge --ff-only origin
 
 - `dist/` 永久進版控，不列入 `.gitignore`。改原始碼的 PR 必須附上 `pnpm build` 重建後的 `dist`，CI 以 `pnpm check:dist` 擋下 dist 與原始碼不一致。
 - 版號先經 PR 修改 `package.json`，合進 `dev` 後才發版。
-- 發版一律照上方「發佈」區塊由 Eddie 執行（含 `pnpm build` 後 dist 無差異檢查，以及在 `release` 上打 annotated tag `vX.Y.Z` 並推送）；tag 自然含 `dist`，下游以 `github:elf-express/orca-browser#vX.Y.Z` 安裝。
+- 發版一律照上方「發佈」區塊由 Eddie 執行（含 `pnpm build` 後 dist 無差異檢查，以及在 `release` 上打 annotated tag `vX.Y.Z` 並推送）；tag 自然含 `dist`，下游以 `github:elf-express/dsh-browser#vX.Y.Z` 安裝。

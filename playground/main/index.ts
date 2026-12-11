@@ -2,6 +2,7 @@ import { join, resolve } from 'node:path'
 import { app, BrowserWindow, shell } from 'electron'
 import { getMcpEndpoint, installBrowserPlugin } from '../../src/main'
 import type { BrowserPluginHandle } from '../../src/main'
+import { resolvePlaygroundMcpPort } from './mcp-port'
 
 // Keep playground profiles, cookies and the MCP token out of the real Electron userData.
 app.setPath('userData', resolve(__dirname, '../../.playground-data'))
@@ -21,7 +22,6 @@ function createWindow(): void {
       webviewTag: true
     }
   })
-  mainWindow.removeMenu()
   mainWindow.on('closed', () => {
     mainWindow = null
   })
@@ -59,7 +59,8 @@ void app.whenReady().then(() => {
       resourcesPath: process.resourcesPath,
       logger: console,
       openExternal: (url) => shell.openExternal(url)
-    }
+    },
+    mcp: { port: resolvePlaygroundMcpPort(process.env) }
   })
   createWindow()
   logMcpEndpoint()

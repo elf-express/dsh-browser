@@ -23,13 +23,13 @@
 
 ```bash
 # 穩定版：release 分支
-pnpm add github:elf-express/orca-browser#release
+pnpm add github:elf-express/dsh-browser#release
 
 # 指定某個 commit（建議正式環境這樣鎖版本）
-pnpm add github:elf-express/orca-browser#<commit-sha>
+pnpm add github:elf-express/dsh-browser#<commit-sha>
 
 # 本機同時開發套件與 host
-pnpm add link:../orca-browser
+pnpm add link:../dsh-browser
 ```
 
 要一起安裝的 peer 依賴（host 通常已經有了）：
@@ -288,7 +288,7 @@ pnpm verify   # lint、typecheck、單元測試、建置、dist 測試，並檢�
 pnpm dev      # 開出 playground：不用 host app 就能手動測試瀏覽器
 ```
 
-`pnpm dev` 用 electron-vite 啟動 `playground/`，裡面是一個最小的 Electron host，直接載入 `src/`，不經過 `dist/`。視窗裡有兩個 scope 可以切換，也可以打開設定面板。Grab／Annotate／Draw 送出的內容會印在 DevTools console。資料存在 repo 的 `.playground-data/`，跟真正的 Electron userData 分開。終端機會印出 MCP 端點、token，以及可以直接貼上的 `claude mcp add` 指令。renderer 改了會自動 HMR；改了 main 或 preload 要重新執行 `pnpm dev`。
+`pnpm dev` 用 electron-vite 啟動 `playground/`，裡面是一個最小的 Electron host，直接載入 `src/`，不經過 `dist/`。第一次執行會先下載 Electron 執行檔。視窗裡有兩個 scope 可以切換，也可以打開設定面板。Grab／Annotate／Draw 送出的內容會印在 DevTools console，從視窗選單的 View → Toggle Developer Tools 打開。資料存在 repo 的 `.playground-data/`，跟真正的 Electron userData 分開。playground 的 MCP server 用 47822 port，不會跟 host app 的 47821 衝突；要換 port 就設環境變數 `PLAYGROUND_MCP_PORT`（1024–65535，其他值會改用 47822）。終端機會印出 MCP 端點、token，以及可以直接貼上的 `claude mcp add` 指令。renderer 改了會自動 HMR；改了 main 或 preload 要重新執行 `pnpm dev`。
 
 `dist/` 有進版控。改了 `src/` 之後要跑 `pnpm build`，把 `dist/` 一起 commit。分支規則見 [BRANCHING.md](BRANCHING.md)，開發約定見 [AGENTS.md](AGENTS.md)。
 
