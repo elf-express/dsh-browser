@@ -3,3 +3,4 @@ coverage/
 *.tsbuildinfo
 out/
 .playground-data/
+.orca/
