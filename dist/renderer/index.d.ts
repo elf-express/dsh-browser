@@ -480,4 +480,5 @@ declare function BrowserSettingsPanel(props: {
     scopeId?: string;
 }): React.JSX.Element;
 
-export { type BrowserAgentPayload, BrowserPane, BrowserPluginProvider, type BrowserRendererHost, BrowserSettingsPanel, useBrowserRendererHost };
+export { BrowserPane, BrowserPluginProvider, BrowserSettingsPanel, useBrowserRendererHost };
+export type { BrowserAgentPayload, BrowserRendererHost };

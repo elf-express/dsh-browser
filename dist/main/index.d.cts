@@ -472,4 +472,5 @@ declare function rotateMcpToken(): Promise<string>;
 
 declare function installBrowserPlugin(opts: BrowserPluginOptions): BrowserPluginHandle;
 
-export { type BrowserHost, type BrowserHostLogger, type BrowserMcpEndpoint, type BrowserMcpStatus, type BrowserPluginHandle, type BrowserPluginOptions, getMcpEndpoint, getMcpStatus, installBrowserPlugin, rotateMcpToken };
+export { getMcpEndpoint, getMcpStatus, installBrowserPlugin, rotateMcpToken };
+export type { BrowserHost, BrowserHostLogger, BrowserMcpEndpoint, BrowserMcpStatus, BrowserPluginHandle, BrowserPluginOptions };
