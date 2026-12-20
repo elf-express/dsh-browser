@@ -34,7 +34,7 @@ git fetch origin
 git switch -c feat/e-<編號>-<短名> origin/dev
 ```
 
-發佈（`dev` 測試通過後，Eddie 在發版選項卡選「發版」後，由 Orca 的「發版審查」（Release review）執行；本 repo 唯一的發版流程，含 dist 檢查與 tag）：
+發佈（`dev` 測試通過、Eddie 在發版選項卡選「發版」後，由 Orca 的「發版審查」（Release review）執行；本 repo 唯一的發版流程，含 dist 檢查與 tag）：
 
 ```
 git fetch origin
