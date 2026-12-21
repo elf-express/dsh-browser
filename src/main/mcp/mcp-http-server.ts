@@ -127,14 +127,15 @@ export class BrowserMcpHttpServer {
         writeJson(res, 404, jsonRpcError(-32000, 'Not found'))
         return
       }
-      // Browsers always attach Origin to cross-site requests; CLI agents do not. Checking it before
-      // auth means the status never depends on whether the token was valid.
+      // The token is read on every request so a rotation takes effect immediately.
+      const authorized = isAuthorized(req.headers.authorization, this.opts.getToken())
+      // Browsers always attach Origin to cross-site requests; CLI agents do not. Rejecting any
+      // Origin before answering auth keeps the status independent of whether the token was valid.
       if (req.headers.origin !== undefined) {
         writeJson(res, 403, jsonRpcError(-32000, 'Forbidden'))
         return
       }
-      // The token is read on every request so a rotation takes effect immediately.
-      if (!isAuthorized(req.headers.authorization, this.opts.getToken())) {
+      if (!authorized) {
         writeJson(res, 401, jsonRpcError(-32001, 'Unauthorized'), {
           'WWW-Authenticate': 'Bearer realm="orca-browser"'
         })
