@@ -1,0 +1,13 @@
+environmentRecipes:
+  # An existing machine on your own network, reached over SSH. Orca dials in
+  # itself; no server runs on the host and nothing is created or removed, so
+  # there is no suspend / resume and destroy is none.
+  # Host preparation, state file and checks: scripts/orca-vm/README.md.
+  - id: ssh-host
+    name: SSH Host
+    create: ./scripts/orca-vm/ssh-create.sh
+    destroy: none
+    timeoutSeconds:
+      create: 300
+    # SSH_AUTH_SOCK lets ssh use keys held by the ssh-agent.
+    passEnv: ['ORCA_SSH_*', SSH_AUTH_SOCK, XDG_CONFIG_HOME]
